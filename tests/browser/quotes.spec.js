@@ -35,7 +35,7 @@ async function mock(page,{failSubmit=false,failUpload=false,allowed=true,rows=[]
  return state;
 }
 async function fill(page){
- await page.goto('/#quote');
+ await page.goto('/quote');
  await page.getByLabel('ชื่อ-บริษัท').fill('บริษัททดสอบ');
  await page.locator('#phone').fill('0812345678');
  await page.getByLabel('LINE ID').fill('customer-line');
@@ -65,7 +65,7 @@ test('public request and PDF appear in owner inbox with status and private downl
  await expect(page.getByText('ยังไม่มีคำขอในรายการนี้')).toBeVisible();
 });
 test('invalid form is not submitted',async({page})=>{
- const state=await mock(page);await page.goto('/#quote');await page.getByRole('button',{name:'ส่งข้อมูลขอใบเสนอราคา',exact:true}).click();
+ const state=await mock(page);await page.goto('/quote');await page.getByRole('button',{name:'ส่งข้อมูลขอใบเสนอราคา',exact:true}).click();
  await expect(page.getByText('กรุณากรอกเบอร์โทรเป็นตัวเลข 9–10 หลัก')).toBeVisible();expect(state.submissions).toHaveLength(0);
 });
 test('server error keeps customer data and retry uses the same receipt',async({page})=>{

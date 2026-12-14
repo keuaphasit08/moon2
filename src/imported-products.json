@@ -1642,5 +1642,245 @@
       "สอบถามวัสดุ จำนวนขั้นต่ำ และราคากับทีมงาน"
     ],
     "visible": true
+  },
+  {
+    "id": 1601,
+    "name": "ร่มพับมือเปิด สีฟ้า",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/1.jpg",
+    "source": "images/ร่ม/S__3956742.jpg",
+    "features": [
+      "เส้นผ่านศูนย์กลาง 97 ซม. พับแล้วเหลือความยาว 29 ซม.",
+      "โครง 8 ก้าน ด้ามไม้ และผ้ากันน้ำ 210T"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1602,
+    "name": "ร่มด้ามโค้งสกรีนโลโก้ สีม่วงอ่อน",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/2.jpg",
+    "source": "images/ร่ม/ww.jpg",
+    "features": [
+      "เส้นผ่านศูนย์กลาง 102 ซม. ความยาวเมื่อพับ 88 ซม.",
+      "โครง 8 ก้าน ผ้าร่มกันน้ำ"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1603,
+    "name": "ร่มด้ามโค้งสกรีนโลโก้ โครง 16 ก้าน",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/3.jpg",
+    "source": "images/ร่ม/S__3956743.jpg",
+    "features": [
+      "ตัวอย่างสีดำและสีม่วง",
+      "เส้นผ่านศูนย์กลาง 102 ซม. ความยาวเมื่อพับ 88 ซม."
+    ],
+    "visible": true
+  },
+  {
+    "id": 1604,
+    "name": "ร่มด้ามโค้งสกรีนโลโก้ สีเทา",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/4.jpg",
+    "source": "images/ร่ม/S__3956744.jpg",
+    "features": [
+      "โครง 8 ก้าน ผ้าร่มกันน้ำ",
+      "เส้นผ่านศูนย์กลาง 102 ซม. ความยาวเมื่อพับ 88 ซม."
+    ],
+    "visible": true
+  },
+  {
+    "id": 1605,
+    "name": "ร่มพับเปิดปิดอัตโนมัติ สีน้ำเงินเข้ม",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/5.jpg",
+    "source": "images/ร่ม/S__3956745.jpg",
+    "features": [
+      "เปิดและปิดด้วยปุ่มเดียว",
+      "กันน้ำและป้องกันรังสี UV"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1606,
+    "name": "ร่มพับเปิดปิดอัตโนมัติ สีฟ้า",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/6.jpg",
+    "source": "images/ร่ม/S__3956746.jpg",
+    "features": [
+      "เปิดและปิดด้วยปุ่มเดียว",
+      "กันน้ำและป้องกันรังสี UV"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1607,
+    "name": "ร่มพับเปิดปิดอัตโนมัติ สีชมพู",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/7.jpg",
+    "source": "images/ร่ม/S__3956747.jpg",
+    "features": [
+      "เปิดและปิดด้วยปุ่มเดียว",
+      "กันน้ำและป้องกันรังสี UV"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1608,
+    "name": "ร่มพกพาน้ำหนักเบา 120 กรัม",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/8.jpg",
+    "source": "images/ร่ม/S__3956748.jpg",
+    "features": [
+      "มีหลายสีตามภาพตัวอย่าง",
+      "กันน้ำและป้องกันรังสี UV"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1609,
+    "name": "ร่มพับ 5 ท่อน สีม่วงอ่อน",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/9.jpg",
+    "source": "images/ร่ม/S__3956749.jpg",
+    "features": [
+      "พับแล้วความยาว 19 ซม. โครง 6 ก้าน",
+      "กันน้ำและป้องกันรังสี UV"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1610,
+    "name": "ร่มพับ 5 ท่อน สีส้มชมพู",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/10.jpg",
+    "source": "images/ร่ม/S__3956750.jpg",
+    "features": [
+      "พับแล้วความยาว 19 ซม. โครง 6 ก้าน",
+      "กันน้ำและป้องกันรังสี UV"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1611,
+    "name": "ร่มพับ 5 ท่อน สีฟ้าพาสเทล",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/11.jpg",
+    "source": "images/ร่ม/S__3956752.jpg",
+    "features": [
+      "พับแล้วความยาว 19 ซม. โครง 6 ก้าน",
+      "กันน้ำและป้องกันรังสี UV"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1612,
+    "name": "ร่มพับ 5 ท่อน สีกรมท่า",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/12.jpg",
+    "source": "images/ร่ม/S__3956753.jpg",
+    "features": [
+      "พับแล้วความยาว 19 ซม. โครง 6 ก้าน",
+      "กันน้ำและป้องกันรังสี UV"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1613,
+    "name": "ร่มพับ 5 ท่อน สีขาวงาช้าง",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/13.jpg",
+    "source": "images/ร่ม/S__3956754.jpg",
+    "features": [
+      "พับแล้วความยาว 19 ซม. โครง 6 ก้าน",
+      "กันน้ำและป้องกันรังสี UV"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1614,
+    "name": "ร่มพับขนาดเล็กพร้อมเคส สีเหลืองอ่อน",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/14.jpg",
+    "source": "images/ร่ม/S__3956755.jpg",
+    "features": [
+      "ขนาดกะทัดรัด พกพาสะดวก",
+      "สอบถามการพิมพ์โลโก้กับทีมงาน"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1615,
+    "name": "ร่มพับขนาดเล็กพร้อมเคส สีครีม",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/15.jpg",
+    "source": "images/ร่ม/S__3956756.jpg",
+    "features": [
+      "ขนาดกะทัดรัด พกพาสะดวก",
+      "สอบถามการพิมพ์โลโก้กับทีมงาน"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1616,
+    "name": "ร่มพกพาพับ 3 ท่อน สีน้ำเงินเข้ม",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/16.jpg",
+    "source": "images/ร่ม/S__3956757.jpg",
+    "features": [
+      "ทรงเรียวบาง พร้อมกล่อง",
+      "กันน้ำและป้องกันรังสี UV"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1617,
+    "name": "ร่มพับขนาดเล็กพร้อมเคส สีฟ้าอ่อน",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/17.jpg",
+    "source": "images/ร่ม/S__3956758.jpg",
+    "features": [
+      "ขนาดกะทัดรัด พกพาสะดวก",
+      "สอบถามการพิมพ์โลโก้กับทีมงาน"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1618,
+    "name": "ร่มพับขนาดเล็กพร้อมเคส สีเขียวมิ้นต์",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/18.jpg",
+    "source": "images/ร่ม/S__3956759.jpg",
+    "features": [
+      "ขนาดกะทัดรัด พกพาสะดวก",
+      "สอบถามการพิมพ์โลโก้กับทีมงาน"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1619,
+    "name": "ร่มพับขนาดเล็กพร้อมเคส สีดำ",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/19.jpg",
+    "source": "images/ร่ม/S__3956760.jpg",
+    "features": [
+      "ขนาดกะทัดรัด พกพาสะดวก",
+      "สอบถามการพิมพ์โลโก้กับทีมงาน"
+    ],
+    "visible": true
+  },
+  {
+    "id": 1620,
+    "name": "ร่มพับขนาดเล็กพร้อมเคส สีม่วงอ่อน",
+    "category": "ร่ม",
+    "image": "/images/catalog/umbrellas/20.jpg",
+    "source": "images/ร่ม/S__3956761.jpg",
+    "features": [
+      "ขนาดกะทัดรัด พกพาสะดวก",
+      "สอบถามการพิมพ์โลโก้กับทีมงาน"
+    ],
+    "visible": true
   }
 ]

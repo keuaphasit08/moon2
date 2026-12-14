@@ -47,7 +47,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .category-card > div:first-child img { mix-blend-mode: multiply; }
 .product-card > div:first-child { padding: 20px; background: #faf8fd; border-bottom: 1px solid #f0e9f6; }
 .product-card img { transition: transform .35s; }
-.product-card:hover img { transform: scale(1.04); }
 .catalog-search { display: flex; align-items: center; gap: 12px; max-width: 560px; margin: 0 0 28px; padding: 8px 16px; background: #faf8fd; border: 1px solid #e3d7ed; border-radius: 16px; color: #8b5cf6; }
 .catalog-search:focus-within { box-shadow: 0 0 0 4px #8b5cf617; border-color: #a78bfa; }
 .catalog-search input { width: 100%; min-width: 0; padding: 8px 0; background: transparent; color: #32164f; font-size: 14px; outline: none; box-shadow: none; }
@@ -58,7 +57,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .steps-section h3 { line-height: 1.8; }
 #portfolio figure { border: 1px solid #eee7f4; background: #faf8fd; }
 #portfolio figure img { padding: 16px; }
-#portfolio figure:hover img { transform: scale(1.04); }
 .quote-section { background: radial-gradient(ellipse at 0 0, #68349a 0, transparent 55%), radial-gradient(ellipse at 100% 100%, #56277b 0, transparent 50%), #32164f; }
 .quote-section > div > div:last-child { border-radius: 28px; border: 1px solid #ffffff30; box-shadow: 0 24px 60px #1f0b3230; }
 .quote-section form label { font-size: 13px; }
