@@ -85,8 +85,7 @@ function Hero() {
           <div className="hero-showcase">
             {products.map(product => (
               <figure key={product.id} className="hero-feature">
-                <div className="hero-feature-image"><img src={product.image} alt={product.name} fetchPriority={product === products[0] ? 'high' : undefined} /></div>
-                <figcaption>{product.name}</figcaption>
+                <img src={product.image} alt={product.name} fetchPriority={product === products[0] ? 'high' : undefined} />
               </figure>
             ))}
           </div>
