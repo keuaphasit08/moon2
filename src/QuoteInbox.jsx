@@ -19,8 +19,8 @@ function QuoteCard({row,onSaved}){
   <div className="flex flex-wrap items-center gap-3"><button type="button" className={button} disabled={busy||!dirty} onClick={()=>run(async()=>{const saved=await updateQuote(row,status,note);onSaved({...row,...saved});setMessage('บันทึกสถานะและบันทึกภายในแล้ว');})}>บันทึกคำขอ</button><p role="status" className="text-sm">{message||(dirty?'มีการเปลี่ยนแปลงที่ยังไม่บันทึก':'')}</p></div>
  </article>;
 }
-export default function QuoteInbox(){
- const [rows,setRows]=useState([]),[count,setCount]=useState(0),[page,setPage]=useState(0),[status,setStatus]=useState(''),[loading,setLoading]=useState(true),[error,setError]=useState('');
+export default function QuoteInbox({initialStatus = ''}){
+ const [rows,setRows]=useState([]),[count,setCount]=useState(0),[page,setPage]=useState(0),[status,setStatus]=useState(initialStatus),[loading,setLoading]=useState(true),[error,setError]=useState('');
  const sequence=useRef(0);
  async function load(){const current=++sequence.current;setLoading(true);setError('');try{const result=await listQuotes({page,status});if(sequence.current===current){setRows(result.rows);setCount(result.count);}}catch(e){if(sequence.current===current)setError(errorMessage(e));}finally{if(sequence.current===current)setLoading(false);}}
  useEffect(()=>{load();return ()=>{sequence.current++;};},[page,status]);

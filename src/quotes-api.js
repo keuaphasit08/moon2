@@ -47,6 +47,18 @@ export async function listQuotes({status='',page=0,pageSize=20},client=supabase)
  if(result.error)throw result.error;
  return {rows:result.data||[],count:result.count||0};
 }
+export async function quoteStatusCounts(client = supabase) {
+ return withDeadline(async signal => {
+  const counts = await Promise.all(Object.keys(QUOTE_STATUSES).map(async status => {
+   const { count, error } = await client.from('quote_requests')
+    .select('id', { count: 'exact', head: true }).eq('status', status).abortSignal(signal);
+   if (error) throw error;
+   if (count == null) throw Error('ระบบไม่ได้ส่งจำนวนคำขอกลับมา');
+   return [status, count];
+  }));
+  return Object.fromEntries(counts);
+ });
+}
 export async function updateQuote(row,status,note,client=supabase){
  const result=await withDeadline(signal=>client.from('quote_requests').update({status,internal_note:note,updated_at:new Date().toISOString()}).eq('id',row.id).eq('updated_at',row.updated_at).select('id,updated_at,status,internal_note').abortSignal(signal));
  if(result.error)throw result.error;

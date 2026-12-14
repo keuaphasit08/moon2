@@ -1,4 +1,4 @@
-import importedProducts from './imported-products.json';
+import importedProducts from './imported-products.json' with { type: 'json' };
 // Keep existing edits and visibility; add the supplied photo catalog once.
 export function upgradeCatalog(content) {
  if(content.catalogVersion>=4)return content;

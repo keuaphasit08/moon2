@@ -2,6 +2,7 @@ import {CATALOG, categoryNames, matchesCategory, quoteOptions, categoryUrl, cate
 import {createQuoteAttempt,submitQuote} from './quotes-api';
 import {errorMessage} from './content-api';
 import {useSite, SiteText} from './site.jsx';
+import {galleryImages} from './galleries';
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Send, ArrowUpRight, ArrowRight, Check, CheckCircle, Palette, Truck, Menu, X, MoonStar, Building2, Factory, Hotel, Coffee, CalendarDays, GraduationCap, Tags, Gift, ChevronDown, Star, Phone, MessageCircle, Facebook, Upload, Package, ClipboardList, FileCheck, LoaderCircle } from 'lucide-react';
 // Editable sample data. Replace contacts, statistics and testimonials before launch.
@@ -13,13 +14,13 @@ const AUDIENCES = [[Building2, 'บริษัท / องค์กรธุร
 const STEPS = [[Send, 'ส่งแบบ / โลโก้', 'บอกไอเดียที่คุณต้องการ'], [ClipboardList, 'แจ้งสินค้าและจำนวน', 'เลือกให้เหมาะกับงบประมาณ'], [FileCheck, 'รับใบเสนอราคา', 'รายละเอียดชัดเจน ครบถ้วน'], [Palette, 'ทำ Mockup ให้ Confirm', 'เห็นภาพก่อนเริ่มผลิตจริง'], [Package, 'ผลิตสินค้า', 'ใส่ใจคุณภาพทุกขั้นตอน'], [Truck, 'ตรวจสอบและจัดส่ง', 'พร้อมส่งถึงมือคุณ']];
 
 
-const NAV = [['home', 'หน้าแรก'], ['products', 'สินค้า'], ['services', 'บริการรับผลิต'], ['portfolio', 'ผลงาน'], ['quote', 'ติดต่อเรา']];
+const NAV = [['home', 'หน้าแรก'], ['products', 'สินค้า'], ['services', 'บริการรับผลิต'], ['portfolio', 'ผลงาน'], ['contact', 'ติดต่อเรา']];
 const QUOTE_PATH = '/quote';
 const OTHER_PRODUCT = 'อื่น ๆ / ต้องการคำแนะนำ';
 const quoteLink = product => product
   ? `${QUOTE_PATH}?${new URLSearchParams({product})}`
   : QUOTE_PATH;
-const navLink = id => id === 'quote' ? QUOTE_PATH : `/#${id}`;
+const navLink = id => `/#${id}`;
 const wrap = 'mx-auto max-w-7xl px-5 md:px-8 lg:px-12';
 const section = 'py-16 md:py-24';
 const storefrontCategoryOrder = new Map([
@@ -41,9 +42,10 @@ function Title({
 }) {
   return <div className="section-title mx-auto mb-10 max-w-2xl text-center"><p className="mb-3 text-xs font-semibold tracking-wider text-[var(--accent)]">{eyebrow}</p><h2 className="text-2xl font-bold leading-relaxed md:text-3xl">{children}</h2>{subtitle && <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{subtitle}</p>}</div>;
 }
-function Navbar({isQuote}) {
+function Navbar({isQuote, hasPortfolio}) {
+  const links = hasPortfolio ? NAV : NAV.filter(([id]) => id !== 'portfolio');
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(isQuote ? 'quote' : 'home');
+  const [active, setActive] = useState(isQuote ? null : 'home');
   useEffect(() => {
     const observer = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) setActive(e.target.id);
@@ -56,13 +58,11 @@ function Navbar({isQuote}) {
     });
     return () => observer.disconnect();
   }, []);
-  return <header className="site-header sticky top-0 z-40 border-b border-[var(--line)]/70 bg-white/90 backdrop-blur-xl"><div className={`${wrap} flex h-20 items-center justify-between gap-3`}><a href="/#home" className="site-brand text-xl font-bold tracking-tight"><span className="brand-mark" aria-hidden="true"><MoonStar size={19} strokeWidth={1.8} /></span><span>Moonvera <span className="font-medium">Plus<strong>+</strong></span></span></a><nav aria-label="เมนูหลัก" className="hidden gap-7 lg:flex">{NAV.map(([id, name]) => <a key={id} href={navLink(id)} aria-current={active === id ? (isQuote ? 'page' : 'location') : undefined} className={`border-b-2 py-7 text-xs ${active === id ? 'border-[var(--accent)] text-[var(--accent)]' : 'border-transparent text-[var(--muted)]'}`}>{name}</a>)}</nav><div className="flex gap-2">{!isQuote && <a href={QUOTE_PATH} className={`${btn} header-quote`}><SiteText id="text_43" fallback="ขอใบเสนอราคา " /><Send size={15} /></a>}<button aria-label={open ? 'ปิดเมนู' : 'เปิดเมนู'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)} className="rounded-xl p-2 text-[var(--accent)] lg:hidden">{open ? <X /> : <Menu />}</button></div></div>{open && <nav id="mobile-menu" aria-label="เมนูมือถือ" className="border-t border-[var(--line)] px-5 pb-4 lg:hidden">{NAV.map(([id, name]) => <a key={id} href={navLink(id)} onClick={() => setOpen(false)} className="block py-3 text-sm text-[var(--accent)]">{name}</a>)}</nav>}</header>;
+  return <header className="site-header sticky top-0 z-40 border-b border-[var(--line)]/70 bg-white/90 backdrop-blur-xl"><div className={`${wrap} flex h-20 items-center justify-between gap-3`}><a href="/#home" className="site-brand text-xl font-bold tracking-tight"><span className="brand-mark" aria-hidden="true"><MoonStar size={19} strokeWidth={1.8} /></span><span>Moonvera <span className="font-medium">Plus<strong>+</strong></span></span></a><nav aria-label="เมนูหลัก" className="hidden gap-7 lg:flex">{links.map(([id, name]) => <a key={id} href={navLink(id)} aria-current={active === id ? 'location' : undefined} className={`border-b-2 py-7 text-xs ${active === id ? 'border-[var(--accent)] text-[var(--accent)]' : 'border-transparent text-[var(--muted)]'}`}>{name}</a>)}</nav><div className="flex gap-2">{!isQuote && <a href={QUOTE_PATH} className={`${btn} header-quote`}><SiteText id="text_43" fallback="ขอใบเสนอราคา " /><Send size={15} /></a>}<button aria-label={open ? 'ปิดเมนู' : 'เปิดเมนู'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)} className="rounded-xl p-2 text-[var(--accent)] lg:hidden">{open ? <X /> : <Menu />}</button></div></div>{open && <nav id="mobile-menu" aria-label="เมนูมือถือ" className="border-t border-[var(--line)] px-5 pb-4 lg:hidden">{links.map(([id, name]) => <a key={id} href={navLink(id)} onClick={() => setOpen(false)} className="block py-3 text-sm text-[var(--accent)]">{name}</a>)}</nav>}</header>;
 }
 function Hero() {
   const {data: site} = useSite();
-  const products = [1, 25, 18, 4]
-    .map(id => site.products.find(product => product.id === id && product.visible !== false))
-    .filter(Boolean);
+  const products = galleryImages(site, 'hero');
 
   return (
     <section id="home" className="hero-section">
@@ -167,11 +167,48 @@ function Products({category=null}) {
 function Steps() {
   return <section id="services" className={`steps-section ${section} scroll-mt-20`}><div className={wrap}><Title eyebrow={<SiteText id="text_61" fallback="จากไอเดีย สู่สินค้าจริง" />} subtitle={<SiteText id="text_62" fallback="พร้อมดูตัวอย่างก่อนผลิต มั่นใจได้ในทุกขั้นตอน" />}><SiteText id="text_12" fallback="6 ขั้นตอนการสั่งผลิต ง่าย สะดวก รวดเร็ว" /></Title><div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">{STEPS.map(([Icon, title, sub], i) => <div key={title} className="relative flex gap-4 rounded-2xl border border-[var(--line)] bg-white p-5 md:block"><span className="text-3xl font-semibold text-[var(--accent)]/25">0{i + 1}</span><div><Icon size={23} className="my-4 hidden text-[var(--accent)] md:block" /><h3 className="text-xs font-semibold">{title}</h3><p className="mt-2 text-xs leading-5 text-[var(--muted)]">{sub}</p></div>{i < 5 && <><ArrowRight size={16} className="absolute -right-3 top-1/2 z-10 hidden bg-[var(--paper)] text-[var(--accent)] lg:block" /><span className="absolute -bottom-5 left-8 h-5 border-l-2 border-[var(--line)] md:hidden" /></>}</div>)}</div></div></section>;
 }
-function Portfolio() {
-  const {data: site} = useSite();
-  const PRODUCTS=site.products.filter(p=>p.visible!==false);
-  const PORTFOLIO=[3,9,17,24,34,36].map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);
-  return <section id="portfolio" className={`${section} scroll-mt-20 bg-white`}><div className={wrap}><Title eyebrow={<SiteText id="text_63" fallback="ใส่ใจในทุกรายละเอียด" />} subtitle={<SiteText id="text_64" fallback="ตัวอย่างแนวทางสินค้า เพื่อเป็นแรงบันดาลใจให้โปรเจกต์ถัดไป" />}><SiteText id="text_13" fallback="ผลงานของเรา" /></Title><div className="portfolio-grid">{PORTFOLIO.map(product => <figure key={product.id} className="group portfolio-item"><div className="portfolio-image"><img src={product.image} alt={product.name} loading="lazy" /></div><figcaption><p className="text-xs text-[var(--accent)]">{product.category}</p><h3 className="mt-1 text-xs font-semibold md:text-sm">{product.name}</h3></figcaption></figure>)}</div><p className="mt-5 text-center text-xs text-[var(--muted)]"><SiteText id="text_14" fallback="ภาพสินค้าของ Moonvera Plus+ ไม่ใช่ผลงานอ้างอิงจากลูกค้าองค์กร" /></p></div></section>;
+function Portfolio({products}) {
+  const [preview, setPreview] = useState(null);
+  const dialog = useRef(null);
+
+  useEffect(() => {
+    if (preview) dialog.current.showModal();
+  }, [preview]);
+
+  if (!products.length) return null;
+
+  return (
+    <section id="portfolio" className={`${section} scroll-mt-20 bg-white`}>
+      <div className={wrap}>
+        <Title eyebrow={<SiteText id="text_63" fallback="ใส่ใจในทุกรายละเอียด" />} subtitle={<SiteText id="text_64" fallback="ตัวอย่างแนวทางสินค้า เพื่อเป็นแรงบันดาลใจให้โปรเจกต์ถัดไป" />}>
+          <SiteText id="text_13" fallback="ผลงานของเรา" />
+        </Title>
+        <div className="portfolio-grid">
+          {products.map(product => (
+            <figure key={product.id} className="portfolio-item">
+              <button type="button" className="portfolio-image block w-full focus-visible:ring-inset" onClick={() => setPreview(product)} aria-label={`ดูภาพ ${product.name}`} aria-haspopup="dialog">
+                <img src={product.image} alt={product.name} loading="lazy" />
+              </button>
+              <figcaption>
+                  {product.category && <p className="text-xs text-[var(--accent)]">{product.category}</p>}
+                <h3 className="mt-1 text-xs font-semibold md:text-sm">{product.name}</h3>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-5 text-center text-xs text-[var(--muted)]"><SiteText id="text_14" fallback="ภาพสินค้าของ Moonvera Plus+ ไม่ใช่ผลงานอ้างอิงจากลูกค้าองค์กร" /></p>
+      </div>
+      {preview && (
+        <dialog ref={dialog} aria-labelledby="portfolio-preview-title" onClose={() => setPreview(null)} className="m-auto max-h-[92dvh] w-[min(92vw,56rem)] rounded-2xl bg-white p-4 text-[var(--ink)] backdrop:bg-black/70">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h2 id="portfolio-preview-title" className="font-semibold">{preview.name}</h2>
+            <button type="button" onClick={() => dialog.current.close()} aria-label="ปิดภาพ" className="shrink-0 rounded-full p-2 text-[var(--accent)]"><X size={22} aria-hidden="true" /></button>
+          </div>
+          <img src={preview.image} alt={preview.name} className="mx-auto max-h-[76dvh] max-w-full object-contain" />
+        </dialog>
+      )}
+    </section>
+  );
 }
 function Testimonials() {
   const {data: site} = useSite();
@@ -201,10 +238,10 @@ function QuoteForm({requestedProduct, openPolicy}) {
   const CONTACT=site.contact;
   const PRODUCTS=site.products.filter(p=>p.visible!==false);
   const CATEGORIES = storefrontCategories(site.categories, PRODUCTS);
-  const [product, setProduct] = useState(() => {
-    const isAvailable = CATEGORIES.some(category => quoteOptions(category, PRODUCTS).includes(requestedProduct));
-    return requestedProduct === OTHER_PRODUCT || isAvailable ? requestedProduct : '';
-  });
+  const [productChoice, setProduct] = useState(null);
+  const selectedProduct = productChoice ?? requestedProduct;
+  const isAvailable = selectedProduct === OTHER_PRODUCT || CATEGORIES.some(category => quoteOptions(category, PRODUCTS).includes(selectedProduct));
+  const product = isAvailable ? selectedProduct : '';
   const [form, setForm] = useState(INITIAL);
   const [file, setFile] = useState(null);
   const [errors, setErrors] = useState({});
@@ -272,7 +309,7 @@ function Footer({
 }) {
   const {data: site} = useSite();
   const CONTACT=site.contact;
-  return <footer className="site-footer bg-white pb-28 pt-14 md:pb-7"><div className={wrap}><div className="grid gap-8 border-b border-[var(--line)] pb-10 md:grid-cols-[1.5fr_1fr_auto]"><div><a href="/#home" className="text-2xl font-bold">Moonvera <span className="font-medium">Plus<span className="text-[var(--accent)]">+</span></span></a><p className="mt-3 text-xs leading-6 text-[var(--muted)]"><SiteText id="text_54" fallback="สินค้าพรีเมียมที่สะท้อนตัวตนของแบรนด์" /><br /><SiteText id="text_36" fallback="พร้อมดูแลทุกไอเดีย ทุกขั้นตอน" /></p></div><div className="space-y-3 text-xs"><p className="mb-4 font-semibold"><SiteText id="text_37" fallback="ติดต่อเรา" /></p><p className="flex items-center gap-2 text-[var(--muted)]"><Phone size={15} />{CONTACT.phone}</p><a href={CONTACT.line} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-[var(--accent)]"><MessageCircle size={15} />LINE <ArrowUpRight size={12} /></a><a href={CONTACT.facebook} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-[var(--accent)]"><Facebook size={15} />Facebook <ArrowUpRight size={12} /></a></div><div><div className="flex h-24 w-24 items-center justify-center rounded-xl border border-dashed border-[var(--line)] bg-[var(--paper)] text-center text-xs text-[var(--muted)]"><SiteText id="text_55" fallback="พื้นที่ QR Code" /><br />LINE Official</div><p className="mt-2 text-xs text-[var(--muted)]"><SiteText id="text_38" fallback="เพิ่มเพื่อนเพื่อคุยกับเรา" /></p></div></div><div className="flex flex-col justify-between gap-4 pt-6 text-xs text-[var(--muted)] sm:flex-row"><p>© {new Date().getFullYear()} Moonvera Plus. All rights reserved.</p><div className="flex gap-5"><button onClick={() => openPolicy('privacy')} className="text-[var(--accent)]"><SiteText id="text_39" fallback="นโยบายความเป็นส่วนตัว" /></button><button onClick={() => openPolicy('terms')} className="text-[var(--accent)]"><SiteText id="text_40" fallback="เงื่อนไขการให้บริการ" /></button></div></div></div></footer>;
+  return <footer className="site-footer bg-white pb-28 pt-14 md:pb-7"><div className={wrap}><div className="grid gap-8 border-b border-[var(--line)] pb-10 md:grid-cols-[1.5fr_1fr_auto]"><div><a href="/#home" className="text-2xl font-bold">Moonvera <span className="font-medium">Plus<span className="text-[var(--accent)]">+</span></span></a><p className="mt-3 text-xs leading-6 text-[var(--muted)]"><SiteText id="text_54" fallback="สินค้าพรีเมียมที่สะท้อนตัวตนของแบรนด์" /><br /><SiteText id="text_36" fallback="พร้อมดูแลทุกไอเดีย ทุกขั้นตอน" /></p></div><section id="contact" aria-labelledby="contact-title" className="space-y-3 text-xs"><h2 id="contact-title" className="mb-4 font-semibold"><SiteText id="text_37" fallback="ติดต่อเรา" /></h2><p className="flex items-center gap-2 text-[var(--muted)]"><Phone size={15} />{CONTACT.phone}</p><a href={CONTACT.line} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-[var(--accent)]"><MessageCircle size={15} />LINE <ArrowUpRight size={12} /></a><a href={CONTACT.facebook} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-[var(--accent)]"><Facebook size={15} />Facebook <ArrowUpRight size={12} /></a></section><div><div className="flex h-24 w-24 items-center justify-center rounded-xl border border-dashed border-[var(--line)] bg-[var(--paper)] text-center text-xs text-[var(--muted)]"><SiteText id="text_55" fallback="พื้นที่ QR Code" /><br />LINE Official</div><p className="mt-2 text-xs text-[var(--muted)]"><SiteText id="text_38" fallback="เพิ่มเพื่อนเพื่อคุยกับเรา" /></p></div></div><div className="flex flex-col justify-between gap-4 pt-6 text-xs text-[var(--muted)] sm:flex-row"><p>© {new Date().getFullYear()} Moonvera Plus. All rights reserved.</p><div className="flex gap-5"><button onClick={() => openPolicy('privacy')} className="text-[var(--accent)]"><SiteText id="text_39" fallback="นโยบายความเป็นส่วนตัว" /></button><button onClick={() => openPolicy('terms')} className="text-[var(--accent)]"><SiteText id="text_40" fallback="เงื่อนไขการให้บริการ" /></button></div></div></div></footer>;
 }
 function FloatingContact({isQuote}) {
   const {data: site} = useSite();
@@ -315,6 +352,8 @@ export default function App({
   pathname = typeof window === 'undefined' ? '/' : window.location.pathname,
   search = typeof window === 'undefined' ? '' : window.location.search
 }) {
+  const {data: site} = useSite();
+  const portfolio = galleryImages(site, 'portfolio');
   const isQuote = pathname.replace(/\/$/, '') === QUOTE_PATH;
   const category=pathname.startsWith('/products/')?categoryFromPath(pathname):null;
   const [policy, setPolicy] = useState(null);
@@ -325,11 +364,14 @@ export default function App({
     }
     document.title = isQuote ? 'ขอใบเสนอราคา | Moonvera Plus+' : category ? `${category} | Moonvera Plus+` : 'Moonvera Plus+ | รับผลิตสินค้าพรีเมียมและของแจกองค์กร';
     document.documentElement.style.scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    if (window.location.hash === '#contact') {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'instant' });
+    }
   }, [category, isQuote]);
-  return <div className="storefront min-h-screen bg-[var(--paper)] font-['Noto_Sans_Thai'] text-[var(--ink)] [&_a]:focus-visible:outline-none [&_a]:focus-visible:ring-4 [&_a]:focus-visible:ring-[var(--accent)]/25 [&_button]:cursor-pointer [&_button]:focus-visible:outline-none [&_button]:focus-visible:ring-4 [&_button]:focus-visible:ring-[var(--accent)]/25 [&_input]:focus-visible:ring-4 [&_input]:focus-visible:ring-[var(--accent)]/25 motion-reduce:[&_*]:transition-none"><a className="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a><Navbar isQuote={isQuote} /><main id="main-content">{isQuote
+  return <div className="storefront min-h-screen bg-[var(--paper)] font-['Noto_Sans_Thai'] text-[var(--ink)] [&_a]:focus-visible:outline-none [&_a]:focus-visible:ring-4 [&_a]:focus-visible:ring-[var(--accent)]/25 [&_button]:cursor-pointer [&_button]:focus-visible:outline-none [&_button]:focus-visible:ring-4 [&_button]:focus-visible:ring-[var(--accent)]/25 [&_input]:focus-visible:ring-4 [&_input]:focus-visible:ring-[var(--accent)]/25 motion-reduce:[&_*]:transition-none"><a className="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a><Navbar isQuote={isQuote} hasPortfolio={portfolio.length > 0} /><main id="main-content">{isQuote
     ? <QuoteForm requestedProduct={new URLSearchParams(search).get('product')} openPolicy={setPolicy} />
     : category
       ? <Products category={category} />
-      : <><Hero /><Products /><Steps /><Portfolio /><Audience /><FAQ /><Testimonials /></>
+      : <><Hero /><Products /><Steps /><Portfolio products={portfolio} /><Audience /><FAQ /><Testimonials /></>
   }</main><Footer openPolicy={setPolicy} /><FloatingContact isQuote={isQuote} />{policy && <PolicyDialog type={policy} onClose={() => setPolicy(null)} />}</div>;
 }
