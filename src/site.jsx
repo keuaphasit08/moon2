@@ -4,7 +4,13 @@ import React,{createContext,useContext,useEffect,useState} from 'react';
 import {defaults} from './defaults';
 import {supabase} from './supabase';
 const Context=createContext(null);
-const withCatalog = raw => { const content=upgradeCatalog(raw); return ({...defaults,...content,categories:[...new Set([...CATALOG.map(c=>c.name),...(content.categories||defaults.categories)])]}); };
+const withCatalog = raw => {
+ const content=upgradeCatalog(raw);
+ const contact={...defaults.contact,...content.contact};
+ if(contact.line==='https://line.me/') contact.line=defaults.contact.line;
+ if(contact.facebook==='https://facebook.com/') contact.facebook=defaults.contact.facebook;
+ return {...defaults,...content,contact,categories:[...new Set([...CATALOG.map(c=>c.name),...(content.categories||defaults.categories)])]};
+};
 export function SiteProvider({children,initialData=defaults}) {
  const [data,setData]=useState(()=>withCatalog(initialData)),[loading,setLoading]=useState(true),[error,setError]=useState(''),[version,setVersion]=useState(null);
  function acceptSaved(row){setData(withCatalog(row.content));setVersion(row.updated_at);setError('');}

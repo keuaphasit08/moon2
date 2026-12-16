@@ -4,7 +4,7 @@ import {errorMessage} from './content-api';
 import {useSite, SiteText} from './site.jsx';
 import {galleryImages} from './galleries';
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, Send, ArrowUpRight, ArrowRight, Check, CheckCircle, Palette, Truck, Menu, X, MoonStar, Building2, Factory, Hotel, Coffee, CalendarDays, GraduationCap, Tags, Gift, ChevronDown, Star, Phone, MessageCircle, Facebook, Upload, Package, ClipboardList, FileCheck, LoaderCircle } from 'lucide-react';
+import { Search, Send, ArrowUpRight, ArrowRight, Check, CheckCircle, Palette, Truck, Menu, X, Building2, Factory, Hotel, Coffee, CalendarDays, GraduationCap, Tags, Gift, ChevronDown, Star, Phone, MessageCircle, Facebook, Upload, Package, ClipboardList, FileCheck, LoaderCircle } from 'lucide-react';
 // Editable sample data. Replace contacts, statistics and testimonials before launch.
 
 
@@ -14,6 +14,7 @@ const AUDIENCES = [[Building2, 'บริษัท / องค์กรธุร
 const STEPS = [[Send, 'ส่งแบบ / โลโก้', 'บอกไอเดียที่คุณต้องการ'], [ClipboardList, 'แจ้งสินค้าและจำนวน', 'เลือกให้เหมาะกับงบประมาณ'], [FileCheck, 'รับใบเสนอราคา', 'รายละเอียดชัดเจน ครบถ้วน'], [Palette, 'ทำ Mockup ให้ Confirm', 'เห็นภาพก่อนเริ่มผลิตจริง'], [Package, 'ผลิตสินค้า', 'ใส่ใจคุณภาพทุกขั้นตอน'], [Truck, 'ตรวจสอบและจัดส่ง', 'พร้อมส่งถึงมือคุณ']];
 
 
+const brandLogo = '/images/moonvera-logo.jpg';
 const NAV = [['home', 'หน้าแรก'], ['products', 'สินค้า'], ['services', 'บริการรับผลิต'], ['portfolio', 'ผลงาน'], ['contact', 'ติดต่อเรา']];
 const QUOTE_PATH = '/quote';
 const OTHER_PRODUCT = 'อื่น ๆ / ต้องการคำแนะนำ';
@@ -58,7 +59,7 @@ function Navbar({isQuote, hasPortfolio}) {
     });
     return () => observer.disconnect();
   }, []);
-  return <header className="site-header sticky top-0 z-40 border-b border-[var(--line)]/70 bg-white/90 backdrop-blur-xl"><div className={`${wrap} flex h-20 items-center justify-between gap-3`}><a href="/#home" className="site-brand text-xl font-bold tracking-tight"><span className="brand-mark" aria-hidden="true"><MoonStar size={19} strokeWidth={1.8} /></span><span>Moonvera <span className="font-medium">Plus<strong>+</strong></span></span></a><nav aria-label="เมนูหลัก" className="hidden gap-7 lg:flex">{links.map(([id, name]) => <a key={id} href={navLink(id)} aria-current={active === id ? 'location' : undefined} className={`border-b-2 py-7 text-xs ${active === id ? 'border-[var(--accent)] text-[var(--accent)]' : 'border-transparent text-[var(--muted)]'}`}>{name}</a>)}</nav><div className="flex gap-2">{!isQuote && <a href={QUOTE_PATH} className={`${btn} header-quote`}><SiteText id="text_43" fallback="ขอใบเสนอราคา " /><Send size={15} /></a>}<button aria-label={open ? 'ปิดเมนู' : 'เปิดเมนู'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)} className="rounded-xl p-2 text-[var(--accent)] lg:hidden">{open ? <X /> : <Menu />}</button></div></div>{open && <nav id="mobile-menu" aria-label="เมนูมือถือ" className="border-t border-[var(--line)] px-5 pb-4 lg:hidden">{links.map(([id, name]) => <a key={id} href={navLink(id)} onClick={() => setOpen(false)} className="block py-3 text-sm text-[var(--accent)]">{name}</a>)}</nav>}</header>;
+  return <header className="site-header sticky top-0 z-40 border-b border-[var(--line)]/70 bg-white/90 backdrop-blur-xl"><div className={`${wrap} flex h-20 items-center justify-between gap-3`}><a href="/#home" className="site-brand text-xl font-bold tracking-tight"><img className="brand-mark" src={brandLogo} alt="" width={38} height={38} /><span>Moonvera <span className="font-medium">Plus<strong>+</strong></span></span></a><nav aria-label="เมนูหลัก" className="hidden gap-7 lg:flex">{links.map(([id, name]) => <a key={id} href={navLink(id)} aria-current={active === id ? 'location' : undefined} className={`border-b-2 py-7 text-xs ${active === id ? 'border-[var(--accent)] text-[var(--accent)]' : 'border-transparent text-[var(--muted)]'}`}>{name}</a>)}</nav><div className="flex gap-2">{!isQuote && <a href={QUOTE_PATH} className={`${btn} header-quote`}><SiteText id="text_43" fallback="ขอใบเสนอราคา " /><Send size={15} /></a>}<button aria-label={open ? 'ปิดเมนู' : 'เปิดเมนู'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)} className="rounded-xl p-2 text-[var(--accent)] lg:hidden">{open ? <X /> : <Menu />}</button></div></div>{open && <nav id="mobile-menu" aria-label="เมนูมือถือ" className="border-t border-[var(--line)] px-5 pb-4 lg:hidden">{links.map(([id, name]) => <a key={id} href={navLink(id)} onClick={() => setOpen(false)} className="block py-3 text-sm text-[var(--accent)]">{name}</a>)}</nav>}</header>;
 }
 function Hero() {
   const {data: site} = useSite();
@@ -84,7 +85,7 @@ function Hero() {
         {products.length > 0 && (
           <div className="hero-showcase">
             {products.map(product => (
-              <figure key={product.id} className="hero-feature">
+              <figure key={product.id} className={matchesCategory(product, 'กระเป๋า') ? 'hero-feature hero-feature-bag' : 'hero-feature'}>
                 <img src={product.image} alt={product.name} fetchPriority={product === products[0] ? 'high' : undefined} />
               </figure>
             ))}
@@ -296,7 +297,7 @@ function QuoteForm({requestedProduct, openPolicy}) {
     'aria-describedby': errors[k] ? `error-${k}` : undefined
   });
   const input = (key, label, type = 'text', required = false, placeholder = '') => <div className="min-w-0"><label htmlFor={key} className="text-xs font-medium">{label}{required && <span className="text-[var(--accent)]"> *</span>}</label><input id={key} name={key} type={type} required={required} value={form[key]} onChange={update} placeholder={placeholder} min={type === 'number' ? '1' : type === 'date' ? today() : undefined} step={type === 'number' ? '1' : undefined} autoComplete={key === 'phone' ? 'tel' : key === 'name' ? 'organization' : undefined} inputMode={type === 'tel' ? 'numeric' : undefined} {...attrs(key)} className={field} />{error(key)}</div>;
-  return <section id="quote" className={`quote-section ${section} scroll-mt-20 bg-[var(--ink)]`}><div className={`${wrap} grid items-center gap-10 lg:grid-cols-2 lg:gap-20`}><div className="quote-intro"><span className="text-xs tracking-wider text-[var(--accent)]"><SiteText id="text_17" fallback="เริ่มต้นโปรเจกต์ใหม่ไปด้วยกัน" /></span><h1 className="mt-5 text-3xl font-bold leading-relaxed md:text-4xl"><SiteText id="text_49" fallback="สั่งผลิตกับ" /><br />Moonvera Plus+<br /><SiteText id="text_50" fallback="เพื่อสร้างเอกลักษณ์" /><br /><SiteText id="text_18" fallback="ให้แบรนด์ของคุณ" /></h1><p className="mt-5 max-w-sm text-sm leading-7 text-[var(--muted)]"><SiteText id="text_19" fallback="เล่าไอเดียของคุณให้เราฟัง ทีมงานพร้อมช่วยเลือกสินค้าและแนะนำรายละเอียดที่เหมาะกับธุรกิจคุณ" /></p><ul className="mt-8 grid grid-cols-2 gap-5">{['สินค้าคุณภาพสูง', 'บริการครบวงจร', 'ดูแลโดยทีมงานมืออาชีพ', 'ราคาคุ้มค่า'].map(t => <li key={t} className="flex items-center gap-2 text-xs"><CheckCircle size={17} className="shrink-0" />{t}</li>)}</ul><div className="mt-9 inline-flex items-center gap-2 rounded-full border border-[var(--edge)] px-4 py-2.5 text-xs"><Gift size={16} /><SiteText id="text_20" fallback="ขอใบเสนอราคาฟรี ไม่มีค่าใช้จ่าย!" /></div><div className="mt-8"><a href={CONTACT.line} target="_blank" rel="noreferrer" className={outline}><MessageCircle size={18} /><SiteText id="text_51" fallback="หรือทักไลน์เลย " /><ArrowUpRight size={16} /></a><p className="mt-3 text-xs text-[var(--muted)]"><SiteText id="text_21" fallback="ช่องทางติดต่อเป็นตัวอย่าง กรุณาอัปเดตก่อนใช้จริง" /></p></div></div><div className="quote-panel rounded-2xl bg-white p-6 shadow-xl md:p-8">{status === 'success' ? <div role="status" className="py-20 text-center"><CheckCircle size={60} className="mx-auto text-[var(--accent)]" /><h3 className="mt-6 text-2xl font-bold"><SiteText id="text_22" fallback="ขอบคุณที่ไว้วางใจเรา" /></h3><p className="mt-4 text-sm leading-7 text-[var(--muted)]">ส่งคำขอถึงทีมงานแล้ว<br />รหัสคำขอ: <span className="break-all">{receipt?.id}</span></p>{receipt?.attachmentError&&<p role="alert" className="mt-4 rounded-lg bg-amber-50 p-4 text-sm text-amber-900">คำขอถูกบันทึกแล้ว แต่ไฟล์แนบยังส่งไม่สำเร็จ กรุณาติดต่อทางโทรศัพท์หรือ LINE พร้อมแจ้งรหัสคำขอเพื่อส่งไฟล์เพิ่มเติม</p>}<button onClick={() => {
+  return <section id="quote" className={`quote-section ${section} scroll-mt-20 bg-[var(--ink)]`}><div className={`${wrap} grid items-center gap-10 lg:grid-cols-2 lg:gap-20`}><div className="quote-intro"><span className="text-xs tracking-wider text-[var(--accent)]"><SiteText id="text_17" fallback="เริ่มต้นโปรเจกต์ใหม่ไปด้วยกัน" /></span><h1 className="mt-5 text-3xl font-bold leading-relaxed md:text-4xl"><SiteText id="text_49" fallback="สั่งผลิตกับ" /><br />Moonvera Plus+<br /><SiteText id="text_50" fallback="เพื่อสร้างเอกลักษณ์" /><br /><SiteText id="text_18" fallback="ให้แบรนด์ของคุณ" /></h1><p className="mt-5 max-w-sm text-sm leading-7 text-[var(--muted)]"><SiteText id="text_19" fallback="เล่าไอเดียของคุณให้เราฟัง ทีมงานพร้อมช่วยเลือกสินค้าและแนะนำรายละเอียดที่เหมาะกับธุรกิจคุณ" /></p><ul className="mt-8 grid grid-cols-2 gap-5">{['สินค้าคุณภาพสูง', 'บริการครบวงจร', 'ดูแลโดยทีมงานมืออาชีพ', 'ราคาคุ้มค่า'].map(t => <li key={t} className="flex items-center gap-2 text-xs"><CheckCircle size={17} className="shrink-0" />{t}</li>)}</ul><div className="mt-9 inline-flex items-center gap-2 rounded-full border border-[var(--edge)] px-4 py-2.5 text-xs"><Gift size={16} /><SiteText id="text_20" fallback="ขอใบเสนอราคาฟรี ไม่มีค่าใช้จ่าย!" /></div><div className="mt-8"><a href={CONTACT.line} target="_blank" rel="noreferrer" className={outline}><MessageCircle size={18} /><SiteText id="text_51" fallback="หรือทักไลน์เลย " /><ArrowUpRight size={16} /></a></div></div><div className="quote-panel rounded-2xl bg-white p-6 shadow-xl md:p-8">{status === 'success' ? <div role="status" className="py-20 text-center"><CheckCircle size={60} className="mx-auto text-[var(--accent)]" /><h3 className="mt-6 text-2xl font-bold"><SiteText id="text_22" fallback="ขอบคุณที่ไว้วางใจเรา" /></h3><p className="mt-4 text-sm leading-7 text-[var(--muted)]">ส่งคำขอถึงทีมงานแล้ว<br />รหัสคำขอ: <span className="break-all">{receipt?.id}</span></p>{receipt?.attachmentError&&<p role="alert" className="mt-4 rounded-lg bg-amber-50 p-4 text-sm text-amber-900">คำขอถูกบันทึกแล้ว แต่ไฟล์แนบยังส่งไม่สำเร็จ กรุณาติดต่อทางโทรศัพท์หรือ LINE พร้อมแจ้งรหัสคำขอเพื่อส่งไฟล์เพิ่มเติม</p>}<button onClick={() => {
             attempt.current=null;setReceipt(null);
             setStatus('idle');
             setForm(INITIAL);
@@ -309,13 +310,70 @@ function Footer({
 }) {
   const {data: site} = useSite();
   const CONTACT=site.contact;
-  return <footer className="site-footer bg-white pb-28 pt-14 md:pb-7"><div className={wrap}><div className="grid gap-8 border-b border-[var(--line)] pb-10 md:grid-cols-[1.5fr_1fr_auto]"><div><a href="/#home" className="text-2xl font-bold">Moonvera <span className="font-medium">Plus<span className="text-[var(--accent)]">+</span></span></a><p className="mt-3 text-xs leading-6 text-[var(--muted)]"><SiteText id="text_54" fallback="สินค้าพรีเมียมที่สะท้อนตัวตนของแบรนด์" /><br /><SiteText id="text_36" fallback="พร้อมดูแลทุกไอเดีย ทุกขั้นตอน" /></p></div><section id="contact" aria-labelledby="contact-title" className="space-y-3 text-xs"><h2 id="contact-title" className="mb-4 font-semibold"><SiteText id="text_37" fallback="ติดต่อเรา" /></h2><p className="flex items-center gap-2 text-[var(--muted)]"><Phone size={15} />{CONTACT.phone}</p><a href={CONTACT.line} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-[var(--accent)]"><MessageCircle size={15} />LINE <ArrowUpRight size={12} /></a><a href={CONTACT.facebook} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-[var(--accent)]"><Facebook size={15} />Facebook <ArrowUpRight size={12} /></a></section><div><div className="flex h-24 w-24 items-center justify-center rounded-xl border border-dashed border-[var(--line)] bg-[var(--paper)] text-center text-xs text-[var(--muted)]"><SiteText id="text_55" fallback="พื้นที่ QR Code" /><br />LINE Official</div><p className="mt-2 text-xs text-[var(--muted)]"><SiteText id="text_38" fallback="เพิ่มเพื่อนเพื่อคุยกับเรา" /></p></div></div><div className="flex flex-col justify-between gap-4 pt-6 text-xs text-[var(--muted)] sm:flex-row"><p>© {new Date().getFullYear()} Moonvera Plus. All rights reserved.</p><div className="flex gap-5"><button onClick={() => openPolicy('privacy')} className="text-[var(--accent)]"><SiteText id="text_39" fallback="นโยบายความเป็นส่วนตัว" /></button><button onClick={() => openPolicy('terms')} className="text-[var(--accent)]"><SiteText id="text_40" fallback="เงื่อนไขการให้บริการ" /></button></div></div></div></footer>;
+  return <footer className="site-footer bg-white pb-28 pt-14 md:pb-7"><div className={wrap}><div className="grid gap-8 border-b border-[var(--line)] pb-10 md:grid-cols-[1.5fr_1fr_auto]"><div><a href="/#home" className="text-2xl font-bold">Moonvera <span className="font-medium">Plus<span className="text-[var(--accent)]">+</span></span></a><p className="mt-3 text-xs leading-6 text-[var(--muted)]"><SiteText id="text_54" fallback="สินค้าพรีเมียมที่สะท้อนตัวตนของแบรนด์" /><br /><SiteText id="text_36" fallback="พร้อมดูแลทุกไอเดีย ทุกขั้นตอน" /></p></div><section id="contact" aria-labelledby="contact-title" className="space-y-3 text-xs"><h2 id="contact-title" className="mb-4 font-semibold"><SiteText id="text_37" fallback="ติดต่อเรา" /></h2><p className="flex items-center gap-2 text-[var(--muted)]"><Phone size={15} />{CONTACT.phone}</p><a href={CONTACT.line} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-[var(--accent)]"><MessageCircle size={15} />LINE <ArrowUpRight size={12} /></a><a href={CONTACT.facebook} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-[var(--accent)]"><Facebook size={15} />Facebook <ArrowUpRight size={12} /></a></section><div><a href={CONTACT.line} target="_blank" rel="noreferrer" className="block w-fit"><img src="/images/qr-line.jpg" alt="QR Code สำหรับเพิ่มเพื่อนทาง LINE ของ Moonvera Plus" width={160} height={160} className="h-auto max-w-full" /></a><p className="mt-2 text-xs text-[var(--muted)]"><SiteText id="text_38" fallback="เพิ่มเพื่อนเพื่อคุยกับเรา" /></p></div></div><div className="flex flex-col justify-between gap-4 pt-6 text-xs text-[var(--muted)] sm:flex-row"><p>© {new Date().getFullYear()} Moonvera Plus. All rights reserved.</p><div className="flex gap-5"><button onClick={() => openPolicy('privacy')} className="text-[var(--accent)]"><SiteText id="text_39" fallback="นโยบายความเป็นส่วนตัว" /></button><button onClick={() => openPolicy('terms')} className="text-[var(--accent)]"><SiteText id="text_40" fallback="เงื่อนไขการให้บริการ" /></button></div></div>
+    <address className="mt-5 pr-14 text-sm not-italic leading-6 text-[var(--muted)] md:pr-0">
+      <p className="font-semibold text-[var(--ink)]">บริษัท มูนเวร่า พลัสจำกัด</p>
+      <p>ที่อยู่ เลขที่ 11/4 หมู่ที่ 3 ตำบลบางน้ำจือ อำเภอเมือง จังหวัดสมุทรสาคร 74000</p>
+    </address>
+  </div></footer>;
 }
 function FloatingContact({isQuote}) {
-  const {data: site} = useSite();
-  const CONTACT=site.contact;
-  const [notice, setNotice] = useState(false);
-  return <><div className={`fixed right-4 z-30 flex flex-col gap-3 md:bottom-7 md:right-6 ${isQuote ? "bottom-4" : "bottom-24"}`}><a href={CONTACT.line} target="_blank" rel="noreferrer" aria-label="ติดต่อ LINE (ลิงก์ตัวอย่าง)" className="flex h-12 w-12 items-center justify-center rounded-full bg-[#06C755] text-white shadow-md transition hover:-translate-y-1"><MessageCircle size={23} /></a><button aria-label="ดูเบอร์โทรศัพท์" aria-expanded={notice} onClick={() => setNotice(!notice)} className={`${btn} contact-phone h-12 w-12 shadow-md`}><Phone size={20} /></button>{notice && <div role="status" className="absolute bottom-0 right-16 w-52 rounded-2xl border border-[var(--line)] bg-white p-4 text-xs shadow-md">{CONTACT.phone}<p className="mt-2 text-[var(--muted)]"><SiteText id="text_41" fallback="รออัปเดตเบอร์โทรจริง" /></p></div>}</div>{!isQuote && <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-white/95 p-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur md:hidden"><a href={QUOTE_PATH} className={`${btn} w-full`}><SiteText id="text_56" fallback="ขอใบเสนอราคา " /><Send size={16} /></a></div>}</>;
+  const {data: {contact}} = useSite();
+  const [open, setOpen] = useState(false);
+  const widget = useRef(null);
+  const trigger = useRef(null);
+  const phone = (contact.phone ?? '').trim().replace(/[\s().-]/g, '');
+  const phoneLink = /^\+?\d{7,15}$/.test(phone) ? `tel:${phone}` : undefined;
+  const messengerLink = contact.messenger || contact.facebook;
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOutside = event => {
+      if (!widget.current?.contains(event.target)) setOpen(false);
+    };
+    const closeOnEscape = event => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      setOpen(false);
+      if (widget.current?.contains(document.activeElement)) trigger.current?.focus();
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [open]);
+
+  return <>
+    <div ref={widget} className={`fixed right-4 z-30 md:bottom-7 md:right-6 ${isQuote ? 'bottom-[max(1rem,env(safe-area-inset-bottom))]' : 'bottom-24'}`}>
+      <button ref={trigger} type="button" className="contact-trigger grid h-14 w-14 place-items-center rounded-full bg-[var(--ink)] shadow-lg" aria-label="ช่องทางติดต่อ Moonvera Plus" aria-expanded={open} aria-controls="floating-contact-options" onClick={() => setOpen(current => !current)}>
+        <img className="brand-mark" src={brandLogo} alt="" width={48} height={48} />
+      </button>
+      <nav id="floating-contact-options" aria-label="ช่องทางติดต่อ" hidden={!open} className="absolute right-0 bottom-full mb-3">
+        <ul className="grid justify-items-end gap-2">
+          <li>
+            <a href={phoneLink} role={phoneLink ? undefined : 'link'} aria-disabled={!phoneLink || undefined} className="contact-app">
+              <span className="contact-app-icon contact-app-phone" aria-hidden="true"><Phone size={23} fill="currentColor" /></span>
+              <span className="contact-app-label">โทร{!phoneLink && <span className="contact-app-note">ยังไม่มีเบอร์</span>}</span>
+            </a>
+          </li>
+          <li>
+            <a href={contact.line} target="_blank" rel="noreferrer" className="contact-app">
+              <span className="contact-app-icon contact-app-line" aria-hidden="true"><span>LINE</span></span>
+              <span className="contact-app-label">LINE</span>
+            </a>
+          </li>
+          <li>
+            <a href={messengerLink} target="_blank" rel="noreferrer" className="contact-app">
+              <span className="contact-app-icon contact-app-messenger" aria-hidden="true"><MessageCircle size={29} fill="currentColor" /></span>
+              <span className="contact-app-label">Messenger{!contact.messenger && <span className="contact-app-note">ผ่าน Facebook</span>}</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    {!isQuote && <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-white/95 p-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur md:hidden"><a href={QUOTE_PATH} className={`${btn} w-full`}><SiteText id="text_56" fallback="ขอใบเสนอราคา " /><Send size={16} /></a></div>}
+  </>;
 }
 function PolicyDialog({
   type,

@@ -1,19 +1,25 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { galleryEntries } from './galleries';
 
 const field = 'w-full rounded-lg border border-slate-300 bg-white p-2';
 const button = 'rounded-lg border border-slate-300 px-3 py-2 disabled:opacity-50';
 
-function GallerySection({ section, title, draft, edit, uploadImage }) {
+function GallerySection({ section, title, draft, edit, uploadImage, recent, setRecent }) {
   const [productId, setProductId] = useState('');
+  const newNameField = useRef(null);
   const entries = galleryEntries(draft, section);
   const products = new Map(draft.products.map(product => [product.id, product]));
+  const recentId = recent?.section === section ? recent.id : undefined;
 
-  function editEntries(change) {
+  useEffect(() => {
+    if (recentId) newNameField.current?.focus();
+  }, [recentId]);
+
+  function editEntries(change, notice) {
     edit(next => {
       const current = galleryEntries(next, section);
       next.galleries = { ...next.galleries, [section]: change(current) };
-    });
+    }, notice);
   }
 
   function update(id, fields) {
@@ -21,7 +27,9 @@ function GallerySection({ section, title, draft, edit, uploadImage }) {
   }
 
   function add(fields) {
-    editEntries(items => [...items, { id: crypto.randomUUID(), ...fields }]);
+    const id = crypto.randomUUID();
+    editEntries(items => [{ id, ...fields }, ...items], 'เพิ่มรูปในฉบับร่างแล้ว กดบันทึกและเผยแพร่เมื่อพร้อม');
+    setRecent({ section, id });
   }
 
   function move(index, offset) {
@@ -52,14 +60,16 @@ function GallerySection({ section, title, draft, edit, uploadImage }) {
         const product = products.get(entry.productId);
         const image = entry.image || product?.image;
         const label = entry.name?.trim() || product?.name || `รูปที่ ${index + 1}`;
-        return <li key={entry.id} className="grid gap-4 rounded-lg border border-slate-200 p-3 sm:grid-cols-[8rem_1fr]">
+        const isNew = entry.id === recentId;
+        return <li key={entry.id} className={`grid gap-4 rounded-lg border p-3 sm:grid-cols-[8rem_1fr] ${isNew ? 'border-violet-400 bg-violet-50' : 'border-slate-200'}`}>
           <div className="flex aspect-square w-32 items-center justify-center rounded-lg bg-slate-50 text-sm text-slate-600">
             {image ? <img src={image} alt={label} loading="lazy" className="h-full w-full rounded-lg object-contain" /> : 'ยังไม่มีรูป'}
           </div>
           <div className="space-y-3">
+            {isNew && <p className="text-sm font-semibold text-violet-800">รูปใหม่ · ฉบับร่าง</p>}
             {entry.productId != null && <p className="text-sm text-slate-600">{product ? `สินค้า ${product.name}${product.visible === false ? ' (ซ่อนอยู่ในแคตตาล็อก)' : ''}` : 'สินค้าต้นทางถูกลบแล้ว'}</p>}
             <label className="block text-sm">ชื่อรูป
-              <input className={`${field} mt-1`} value={entry.name ?? ''} placeholder={product?.name} onChange={e => update(entry.id, { name: e.target.value })} />
+              <input ref={isNew ? newNameField : undefined} className={`${field} mt-1`} value={entry.name ?? ''} placeholder={product?.name} onChange={e => update(entry.id, { name: e.target.value })} />
             </label>
             {section === 'portfolio' && <label className="block text-sm">หมวดผลงาน
               <input className={`${field} mt-1`} value={entry.category ?? ''} placeholder={product?.category} onChange={e => update(entry.id, { category: e.target.value })} />

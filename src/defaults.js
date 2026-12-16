@@ -2,8 +2,9 @@ import {upgradeCatalog} from './catalog-content';
 import {CATALOG} from './catalog';
 export const CONTACT = {
   phone: '099-XXX-XXXX',
-  line: 'https://line.me/',
-  facebook: 'https://facebook.com/'
+  line: 'https://lin.ee/N5QwwjA',
+  facebook: 'https://www.facebook.com/share/19qiKTfKkv/',
+  messenger: ''
 };
 export const STATS = [['500+', 'องค์กรที่ไว้วางใจ'], ['1,000,000+', 'ชิ้นที่ผลิตแล้ว'], ['10+', 'ปีประสบการณ์'], ['98%', 'ลูกค้าพึงพอใจ']];
 export const PRODUCTS = [

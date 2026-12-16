@@ -61,6 +61,21 @@ test('stalled request times out visibly and keeps the draft',async({page})=>{
  await expect(page.getByRole('button',{name:'บันทึกและเผยแพร่',exact:true})).toBeEnabled();
 });
 
+test('new products and categories are announced and editable at the top of their lists', async ({page}) => {
+ await setup(page, () => {}, { editContact: false });
+ await page.getByRole('button', { name: 'สินค้า', exact: true }).click();
+ await page.getByRole('button', { name: 'เพิ่มสินค้า', exact: true }).click();
+ const firstProduct = page.getByRole('region', { name: 'รายการสินค้า' }).getByRole('article').first();
+ await expect(firstProduct.getByText('สินค้าใหม่ · ฉบับร่าง')).toBeVisible();
+ await expect(firstProduct.getByLabel('ชื่อสินค้า')).toBeFocused();
+ await expect(page.getByRole('status')).toContainText('เพิ่มสินค้าในฉบับร่างแล้ว');
+ await page.getByRole('button', { name: 'หมวดหมู่', exact: true }).click();
+ await page.getByLabel('ชื่อหมวดใหม่').fill('หมวดทดลอง');
+ await page.getByRole('button', { name: 'เพิ่มหมวดหมู่', exact: true }).click();
+ await expect(page.getByRole('textbox', { name: 'ชื่อหมวด', exact: true }).first()).toHaveValue('หมวดทดลอง');
+ await expect(page.getByRole('status')).toContainText('เพิ่มหมวด «หมวดทดลอง» ในฉบับร่างแล้ว');
+});
+
 test('published galleries use the saved order, visibility and uploaded image on the storefront', async ({page}) => {
  let content = structuredClone(defaults);
  let uploaded = false;
@@ -83,14 +98,17 @@ test('published galleries use the saved order, visibility and uploaded image on 
  });
  await page.getByRole('button',{name:'รูปหน้าแรกและผลงาน',exact:true}).click();
  const hero = page.getByRole('region',{name:'ภาพเด่นหน้าแรก'});
- const firstHeroImage = defaults.products.find(product => product.id === 1).name;
- const secondHeroImage = defaults.products.find(product => product.id === 25).name;
+ const firstHeroImage = defaults.products.find(product => product.id === 34).name;
+ const secondHeroImage = defaults.products.find(product => product.id === 1102).name;
  await hero.getByRole('button',{name:`เลื่อนลง ${firstHeroImage}`}).click();
  const portfolio = page.getByRole('region',{name:'ผลงาน',exact:true});
  const hiddenName = defaults.products.find(product => product.id === 3).name;
  await portfolio.getByRole('listitem').first().getByLabel('แสดงบนเว็บ').uncheck();
  await portfolio.getByRole('button',{name:'เพิ่มรูปใหม่'}).click();
- const newItem = portfolio.getByRole('listitem').last();
+ const newItem = portfolio.getByRole('listitem').first();
+ await expect(newItem.getByText('รูปใหม่ · ฉบับร่าง')).toBeVisible();
+ await expect(newItem.getByLabel('ชื่อรูป')).toBeFocused();
+ await expect(page.getByRole('status')).toContainText('เพิ่มรูปในฉบับร่างแล้ว');
  await newItem.getByLabel('ชื่อรูป').fill('ภาพผลงานใหม่');
  await newItem.getByLabel('อัปโหลดรูป').setInputFiles('public/images/catalog/bags/3.jpg');
  await expect(page.getByRole('status')).toContainText('อัปโหลดแล้ว');
