@@ -95,7 +95,7 @@ export default function Admin(){
    const isNew = recent?.section === 'products' && recent.id === p.id;
    return <article key={p.id} className={`grid gap-4 rounded-xl border p-5 sm:grid-cols-[130px_1fr] ${isNew ? 'border-violet-400 bg-violet-50' : 'border-slate-200'}`}>
     <div>
-     {p.image && <img className="h-32 w-32 object-contain" src={p.image} alt={p.name} loading="lazy" />}
+     {p.image && <img className="h-32 w-32 rounded-lg object-cover" src={p.image} alt={p.name} loading="lazy" />}
      <label className="block text-sm">เปลี่ยนรูป<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>uploadImage(e.target.files[0],image=>edit(d=>{d.products[i].image=image;}))}/></label>
     </div>
     <div className="space-y-3">

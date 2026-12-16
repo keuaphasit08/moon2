@@ -78,7 +78,8 @@ test('new products and categories are announced and editable at the top of their
 
 test('published galleries use the saved order, visibility and uploaded image on the storefront', async ({page}) => {
  let content = structuredClone(defaults);
- let uploaded = false;
+ let uploads = 0;
+ const portraitImage = 'public/images/catalog/bags/17.jpg';
  await setup(page, route => {
   const saved = route.request().postDataJSON();
   content = saved.content;
@@ -90,10 +91,10 @@ test('published galleries use the saved order, visibility and uploaded image on 
    const request = route.request();
    if (!request.url().includes('/storage/v1/object/')) return;
    if (request.method() === 'POST') {
-    uploaded = true;
+    uploads += 1;
     return route.fulfill({json:{}});
    }
-   return route.fulfill({path:'public/images/catalog/bags/3.jpg',contentType:'image/jpeg'});
+   return route.fulfill({path:portraitImage,contentType:'image/jpeg'});
   },
  });
  await page.getByRole('button',{name:'รูปหน้าแรกและผลงาน',exact:true}).click();
@@ -101,6 +102,8 @@ test('published galleries use the saved order, visibility and uploaded image on 
  const firstHeroImage = defaults.products.find(product => product.id === 34).name;
  const secondHeroImage = defaults.products.find(product => product.id === 1102).name;
  await hero.getByRole('button',{name:`เลื่อนลง ${firstHeroImage}`}).click();
+ await hero.getByRole('listitem').first().getByLabel('อัปโหลดรูป').setInputFiles(portraitImage);
+ await expect(page.getByRole('status')).toContainText('อัปโหลดแล้ว');
  const portfolio = page.getByRole('region',{name:'ผลงาน',exact:true});
  const hiddenName = defaults.products.find(product => product.id === 3).name;
  await portfolio.getByRole('listitem').first().getByLabel('แสดงบนเว็บ').uncheck();
@@ -110,16 +113,36 @@ test('published galleries use the saved order, visibility and uploaded image on 
  await expect(newItem.getByLabel('ชื่อรูป')).toBeFocused();
  await expect(page.getByRole('status')).toContainText('เพิ่มรูปในฉบับร่างแล้ว');
  await newItem.getByLabel('ชื่อรูป').fill('ภาพผลงานใหม่');
- await newItem.getByLabel('อัปโหลดรูป').setInputFiles('public/images/catalog/bags/3.jpg');
+ await newItem.getByLabel('อัปโหลดรูป').setInputFiles(portraitImage);
  await expect(page.getByRole('status')).toContainText('อัปโหลดแล้ว');
- expect(uploaded).toBe(true);
+ expect(uploads).toBe(2);
+ await expect(newItem.getByRole('img',{name:'ภาพผลงานใหม่'})).toHaveCSS('object-fit','cover');
  await page.getByRole('button',{name:'บันทึกและเผยแพร่'}).click();
  await expect(page.getByRole('status')).toContainText('บันทึกและเผยแพร่แล้ว');
  await page.goto('/');
- await expect(page.locator('.hero-showcase img').first()).toHaveAttribute('alt',secondHeroImage);
+ const heroSection = page.locator('#home');
+ await expect(heroSection.getByRole('heading',{level:1})).toContainText('ตอบโจทย์ทุกธุรกิจ');
+ const heroImage = heroSection.locator('.hero-showcase img').first();
+ await expect(heroImage).toHaveAttribute('alt',secondHeroImage);
+ await expect.poll(() => heroImage.evaluate(img => img.naturalHeight - img.naturalWidth)).toBeGreaterThan(0);
+ await expect(heroImage).toHaveCSS('object-fit','cover');
  await expect(page.getByRole('button',{name:`ดูภาพ ${hiddenName}`,exact:true})).toHaveCount(0);
- await page.getByRole('button',{name:'ดูภาพ ภาพผลงานใหม่',exact:true}).click();
- await expect(page.getByRole('dialog',{name:'ภาพผลงานใหม่'})).toBeVisible();
+ const thumbnail = page.getByRole('button',{name:'ดูภาพ ภาพผลงานใหม่',exact:true});
+ const image = thumbnail.getByRole('img');
+ await image.scrollIntoViewIfNeeded();
+ await expect.poll(() => image.evaluate(img => img.naturalHeight - img.naturalWidth)).toBeGreaterThan(0);
+ await expect(image).toHaveCSS('object-fit','cover');
+ for (const width of [1280, 390]) {
+  await page.setViewportSize({width,height:720});
+  for (const photo of [heroImage, image]) {
+   const box = await photo.boundingBox();
+   expect(box.width).toBeCloseTo(box.height);
+  }
+ }
+ await thumbnail.click();
+ const dialog = page.getByRole('dialog',{name:'ภาพผลงานใหม่'});
+ await expect(dialog).toBeVisible();
+ await expect(dialog.getByRole('img')).toHaveCSS('object-fit','contain');
 });
 
 test('dashboard counts link to the matching inbox filter', async ({page}) => {

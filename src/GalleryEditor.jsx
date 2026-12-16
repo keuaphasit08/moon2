@@ -63,7 +63,7 @@ function GallerySection({ section, title, draft, edit, uploadImage, recent, setR
         const isNew = entry.id === recentId;
         return <li key={entry.id} className={`grid gap-4 rounded-lg border p-3 sm:grid-cols-[8rem_1fr] ${isNew ? 'border-violet-400 bg-violet-50' : 'border-slate-200'}`}>
           <div className="flex aspect-square w-32 items-center justify-center rounded-lg bg-slate-50 text-sm text-slate-600">
-            {image ? <img src={image} alt={label} loading="lazy" className="h-full w-full rounded-lg object-contain" /> : 'ยังไม่มีรูป'}
+            {image ? <img src={image} alt={label} loading="lazy" className="h-full w-full rounded-lg object-cover" /> : 'ยังไม่มีรูป'}
           </div>
           <div className="space-y-3">
             {isNew && <p className="text-sm font-semibold text-violet-800">รูปใหม่ · ฉบับร่าง</p>}
